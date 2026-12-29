@@ -23,14 +23,13 @@
  */
 package msnet;
 
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.EOFException;
-import java.io.IOException;
 import java.util.regex.Pattern;
 
 import okcronet.http.FormBody;
+import okcronet.http.ForwardingRequestBody;
 import okcronet.http.Headers;
 import okcronet.http.HttpUrl;
 import okcronet.http.MediaType;
@@ -38,7 +37,6 @@ import okcronet.http.MultipartBody;
 import okcronet.http.Request;
 import okcronet.http.RequestBody;
 import okio.Buffer;
-import okio.BufferedSink;
 
 final class RequestBuilder {
     private static final char[] HEX_DIGITS = {
@@ -283,7 +281,7 @@ final class RequestBuilder {
                 body = multipartBuilder.build();
             } else if (hasBody) {
                 // Body is absent, make an empty body.
-                body = RequestBody.Companion.getEMPTY_REQUEST_BODY();
+                body = RequestBody.EMPTY;
             }
         }
 
@@ -306,28 +304,17 @@ final class RequestBuilder {
                 .url(url);
     }
 
-    private static class ContentTypeOverridingRequestBody extends RequestBody {
-        private final RequestBody delegate;
+    private static class ContentTypeOverridingRequestBody extends ForwardingRequestBody {
         private final MediaType contentType;
 
         ContentTypeOverridingRequestBody(RequestBody delegate, MediaType contentType) {
-            this.delegate = delegate;
+            super(delegate);
             this.contentType = contentType;
         }
 
         @Override
         public MediaType contentType() {
             return contentType;
-        }
-
-        @Override
-        public long length() throws IOException {
-            return delegate.length();
-        }
-
-        @Override
-        public void writeTo(@NotNull BufferedSink sink) throws IOException {
-            delegate.writeTo(sink);
         }
     }
 }

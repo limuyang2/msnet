@@ -4,7 +4,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.androidLibrary)
-    alias(libs.plugins.jetbrainsKotlinAndroid)
 
     `maven-publish`
     signing
@@ -23,11 +22,11 @@ android {
     buildTypes {
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
     kotlin {
-        jvmToolchain(17)
+        jvmToolchain(21)
     }
 
     publishing {
@@ -47,11 +46,14 @@ dependencies {
     compileOnly(libs.cronet.api)
 
     api(libs.okcronet)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.cronet.api)
 }
 
 //---------- maven upload info -----------------------------------
 
-val versionName = "1.0.7"
+val versionName = "1.0.8"
 
 var signingKeyId = ""//签名的密钥后8位
 var signingPassword = ""//签名设置的密码
@@ -107,8 +109,8 @@ afterEvaluate {
                     }
 
                     scm {
-                        connection.value("scm:git@github.com:limuyang2/okcronet.git")
-                        developerConnection.value("scm:git@github.com:limuyang2/okcronet.git")
+                        connection.value("scm:git:https://github.com/limuyang2/msnet.git")
+                        developerConnection.value("scm:git:ssh://git@github.com/limuyang2/msnet.git")
                         url.value("https://github.com/limuyang2/msnet")
                     }
                 }

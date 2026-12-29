@@ -13,7 +13,6 @@ import msnet.MSNet
 import msnet.create
 import okcronet.CronetClient
 import org.chromium.net.CronetEngine
-import org.chromium.net.impl.NativeCronetEngineBuilderImpl
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
@@ -29,14 +28,11 @@ class MainActivity : AppCompatActivity() {
             httpCacheDir.mkdir()
         }
 
-        CronetEngine.Builder(
-            NativeCronetEngineBuilderImpl(this.applicationContext)
-        )
+        CronetEngine.Builder(applicationContext)
             .setStoragePath(httpCacheDir.absolutePath)
             .enableHttpCache(CronetEngine.Builder.HTTP_CACHE_DISABLED, 1048576)
             .enableHttp2(true)
             .enableQuic(true)
-            .setThreadPriority(-1)
             .enableBrotli(true)
             .build()
     }

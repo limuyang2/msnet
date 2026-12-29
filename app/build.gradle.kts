@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.jetbrainsKotlinAndroid)
 }
 
 android {
@@ -51,7 +50,6 @@ dependencies {
 
     implementation(project(":msnet"))
 
-    implementation("org.chromium.net:cronet-api:141.7340.3")
-    implementation("org.chromium.net:cronet-common:141.7340.3")
-    implementation("org.chromium.net:cronet-embedded:141.7340.3")
+    implementation(libs.cronet.api)
+    implementation(libs.cronet.bundled)
 }
